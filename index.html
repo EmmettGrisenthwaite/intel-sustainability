@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intel Sustainability Journey</title>
+
+  <!-- Bootstrap 5 RTL CSS -->
+  <link id="bootstrap-css"
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --intel-blue: #0071C5;
+      --intel-dark: #003C71;
+      --intel-light: #00C7FD;
+      --intel-bg: #0a0f1e;
+    }
+
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #fff; color: #1a1a1a; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse 120% 80% at 50% -10%, #0071C5 0%, #003C71 45%, #0a0f1e 80%);
+      padding: 80px 20px 100px;
+      text-align: center;
+      color: #fff;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,113,197,.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,113,197,.35) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: .12;
+    }
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .hero-orb-1 { width: 320px; height: 320px; top: -60px; right: -60px; background: #00C7FD; opacity: .25; }
+    .hero-orb-2 { width: 220px; height: 220px; bottom: -40px; left: -40px; background: #0071C5; opacity: .18; }
+
+    .intel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 8px 20px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.18);
+    }
+    .intel-badge-logo {
+      background: var(--intel-blue);
+      color: #fff;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: 1.5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .intel-badge-text { color: var(--intel-blue); font-weight: 600; font-size: 13px; letter-spacing: .5px; }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #00C7FD, #60b4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p { font-size: 1.1rem; color: rgba(255,255,255,.8); max-width: 580px; margin: 0 auto 36px; }
+
+    .hero-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+    .hero-stat {
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 18px 28px;
+      min-width: 140px;
+      text-align: center;
+    }
+    .hero-stat-val { font-size: 2rem; font-weight: 900; color: #00C7FD; display: block; }
+    .hero-stat-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.65); margin-top: 4px; }
+
+    /* ── TIMELINE ── */
+    .timeline-section { background: var(--intel-bg); padding: 80px 20px; }
+    .timeline-section h2 { color: #fff; font-weight: 800; font-size: 2rem; }
+    .timeline-section .sub { color: rgba(100,160,255,.7); font-size: .9rem; }
+
+    .timeline-scroll {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      padding: 48px 16px 24px;
+      scroll-snap-type: x mandatory;
+      scrollbar-color: #0071C5 #0a0f1e;
+      scrollbar-width: thin;
+      position: relative;
+    }
+    .timeline-spine {
+      position: absolute;
+      top: 16px;
+      left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #003C71, #0071C5, #00C7FD, #0071C5, #003C71);
+      border-radius: 2px;
+    }
+    .milestone-card {
+      flex-shrink: 0;
+      width: 280px;
+      scroll-snap-align: start;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 4px 16px rgba(0,0,0,.12);
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease;
+      cursor: pointer;
+      position: relative;
+    }
+    .milestone-card:hover { transform: translateY(-12px) scale(1.02); }
+    .milestone-card .dot {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px rgba(255,255,255,.3);
+      transition: transform .3s;
+    }
+    .milestone-card:hover .dot { transform: translateX(-50%) scale(1.5); }
+    .card-img-wrap { position: relative; height: 160px; overflow: hidden; }
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .milestone-card:hover .card-img-wrap img { transform: scale(1.1); }
+    .card-overlay {
+      position: absolute; inset: 0;
+      opacity: .6;
+    }
+    .year-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(255,255,255,.9);
+      color: #111;
+      font-weight: 900;
+      font-size: .95rem;
+      padding: 3px 12px;
+      border-radius: 20px;
+    }
+    .card-icon { position: absolute; top: 10px; right: 12px; font-size: 1.8rem; }
+    .card-body-custom { padding: 16px; }
+    .card-body-custom h3 { font-size: .95rem; font-weight: 700; color: #111; margin-bottom: 6px; }
+    .card-body-custom p { font-size: .8rem; color: #555; line-height: 1.5; margin: 0; }
+    .card-detail {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height .4s ease, opacity .3s ease, margin .3s ease;
+      font-size: .78rem;
+      color: #fff;
+      border-radius: 10px;
+      padding: 0 10px;
+      margin-top: 0;
+    }
+    .milestone-card:hover .card-detail {
+      max-height: 160px;
+      opacity: 1;
+      padding: 10px;
+      margin-top: 10px;
+    }
+    .hint { font-size: .72rem; font-weight: 600; margin-top: 8px; transition: opacity .2s; }
+    .milestone-card:hover .hint { opacity: 0; }
+
+    /* ── THREE COLUMNS ── */
+    .pillars-section { background: #f4f8fd; padding: 80px 0; }
+    .pillars-section h2 { color: var(--intel-dark); font-weight: 800; }
+    .pillar-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 36px 28px;
+      height: 100%;
+      border: 1px solid rgba(0,113,197,.12);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .pillar-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,113,197,.13); }
+    .pillar-icon {
+      width: 60px; height: 60px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+    .pillar-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--intel-dark); margin-bottom: 12px; }
+    .pillar-card p { font-size: .88rem; color: #555; line-height: 1.65; }
+    .learn-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--intel-blue);
+      text-decoration: none;
+      margin-top: 16px;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color .2s, gap .2s;
+    }
+    .learn-more:hover { border-color: var(--intel-blue); gap: 10px; color: var(--intel-blue); }
+
+    /* ── ACCORDION / LEVEL-UP ── */
+    .faq-section { background: #fff; padding: 80px 0; }
+    .faq-section h2 { color: var(--intel-dark); font-weight: 800; }
+    .accordion-button:not(.collapsed) { background: var(--intel-blue); color: #fff; }
+    .accordion-button:not(.collapsed)::after { filter: invert(1); }
+    .accordion-button:focus { box-shadow: 0 0 0 .2rem rgba(0,113,197,.25); }
+
+    /* ── NEWSLETTER ── */
+    .newsletter-section {
+      background: linear-gradient(135deg, var(--intel-dark) 0%, var(--intel-blue) 100%);
+      padding: 80px 0;
+      color: #fff;
+    }
+    .newsletter-section h2 { font-weight: 800; }
+    .newsletter-section p { color: rgba(255,255,255,.8); }
+    .form-control:focus { border-color: var(--intel-light); box-shadow: 0 0 0 .2rem rgba(0,199,253,.25); }
+    .btn-intel {
+      background: #fff;
+      color: var(--intel-blue);
+      font-weight: 700;
+      border: none;
+      transition: background .2s, color .2s;
+    }
+    .btn-intel:hover { background: #00C7FD; color: #fff; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--intel-bg);
+      color: rgba(255,255,255,.6);
+      padding: 48px 0 28px;
+      font-size: .85rem;
+    }
+    footer .footer-brand { font-weight: 900; font-size: 1.1rem; color: #fff; }
+    footer a { color: rgba(255,255,255,.55); text-decoration: none; transition: color .2s; }
+    footer a:hover { color: #00C7FD; }
+    footer hr { border-color: rgba(255,255,255,.1); }
+
+    /* ── RTL TWEAKS ── */
+    [dir="rtl"] .hero-orb-1 { right: auto; left: -60px; }
+    [dir="rtl"] .hero-orb-2 { left: auto; right: -40px; }
+    [dir="rtl"] .year-badge { left: auto; right: 10px; }
+    [dir="rtl"] .card-icon { right: auto; left: 12px; }
+    [dir="rtl"] .learn-more { flex-direction: row-reverse; }
+    [dir="rtl"] .learn-more i { transform: scaleX(-1); }
+
+    /* scroll-snap on mobile */
+    @media (max-width: 767px) {
+      .milestone-card { width: 260px; }
+      .timeline-scroll { padding-top: 40px; }
+    }
+
+    /* accessibility: focus ring */
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #00C7FD;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ════════════════════════════════════
+     HERO
+════════════════════════════════════ -->
+<header class="hero" role="banner">
+  <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+  <div style="position:relative;z-index:1;">
+    <div class="intel-badge" role="img" aria-label="Intel Sustainability">
+      <span class="intel-badge-logo">intel</span>
+      <span class="intel-badge-text">Sustainability</span>
+    </div>
+    <h1>Building a <span>Sustainable Future</span></h1>
+    <p>From climate pledges to net-zero operations — explore Intel's journey toward a cleaner, greener technology industry, milestone by milestone.</p>
+    <div class="hero-stats" role="list" aria-label="Key sustainability statistics">
+      <div class="hero-stat" role="listitem">
+        <span class="hero-stat-val">100%</span>
+        <span class="hero-stat-label">Renewable Electricity</span>
+      </div>
+      <div class="hero-stat" role="listitem">
+        <span class="hero-stat-val">2040</span>
+        <span class="hero-stat-label">Net Zero Target</span>
+      </div>
+      <div class="hero-stat" role="listitem">
+        <span class="hero-stat-val">7.7B</span>
+        <span class="hero-stat-label">Gallons Water Restored</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════
+     TIMELINE
+════════════════════════════════════ -->
+<section class="timeline-section" aria-labelledby="timeline-heading">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 id="timeline-heading">Milestones &amp; Commitments</h2>
+      <p class="sub">Hover over each card to reveal in-depth details about Intel's sustainability achievements.</p>
+    </div>
+    <div style="position:relative;">
+      <div class="timeline-spine" aria-hidden="true"></div>
+      <div class="timeline-scroll" role="list" aria-label="Sustainability milestones timeline">
+
+        <!-- Card 1 -->
+        <article class="milestone-card" role="listitem" tabindex="0" aria-label="2008: Climate Leadership Pledge">
+          <div class="dot" style="background:#16a34a;" aria-hidden="true"></div>
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=600&q=80" alt="Industrial facility with clean blue sky, representing Intel's 2008 GHG reduction pledge" loading="lazy" />
+            <div class="card-overlay" style="background:linear-gradient(135deg,#166534,#16a34a);" aria-hidden="true"></div>
+            <span class="year-badge">2008</span>
+            <span class="card-icon" aria-hidden="true">🌱</span>
+          </div>
+          <div class="card-body-custom">
+            <h3>Climate Leadership Pledge</h3>
+            <p>Intel commits to measurable GHG reductions across global operations.</p>
+            <div class="card-detail" style="background:#16a34a;">
+              Intel set its first absolute GHG reduction goal, pledging to cut emissions 20% by 2012 relative to a 2007 baseline — establishing sustainability as a core business priority.
+            </div>
+            <p class="hint" style="color:#16a34a;">Hover to learn more →</p>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="milestone-card" role="listitem" tabindex="0" aria-label="2012: 100% US Renewable Electricity">
+          <div class="dot" style="background:#ca8a04;" aria-hidden="true"></div>
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=600&q=80" alt="Solar panels in a sunny field powering Intel's US facilities" loading="lazy" />
+            <div class="card-overlay" style="background:linear-gradient(135deg,#92400e,#ca8a04);" aria-hidden="true"></div>
+            <span class="year-badge">2012</span>
+            <span class="card-icon" aria-hidden="true">⚡</span>
+          </div>
+          <div class="card-body-custom">
+            <h3>100% US Renewable Electricity</h3>
+            <p>All U.S. Intel facilities powered by renewable energy sources.</p>
+            <div class="card-detail" style="background:#ca8a04;">
+              Intel achieved 100% renewable electricity for all U.S. operations, becoming one of the largest corporate purchasers of green power — earning EPA Green Power Partner recognition.
+            </div>
+            <p class="hint" style="color:#ca8a04;">Hover to learn more →</p>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="milestone-card" role="listitem" tabindex="0" aria-label="2016: RISE Strategy Launched">
+          <div class="dot" style="background:#1d4ed8;" aria-hidden="true"></div>
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80" alt="Modern sustainable corporate campus representing Intel's RISE strategy" loading="lazy" />
+            <div class="card-overlay" style="background:linear-gradient(135deg,#1e3a8a,#1d4ed8);" aria-hidden="true"></div>
+            <span class="year-badge">2016</span>
+            <span class="card-icon" aria-hidden="true">🚀</span>
+          </div>
+          <div class="card-body-custom">
+            <h3>RISE Strategy Launched</h3>
+            <p>Responsible, Inclusive, Sustainable, Enabling — a framework for the next decade.</p>
+            <div class="card-detail" style="background:#1d4ed8;">
+              Intel introduced the RISE corporate responsibility strategy, aligning environmental, social, and governance goals with long-term business growth.
+            </div>
+            <p class="hint" style="color:#1d4ed8;">Hover to learn more →</p>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="milestone-card" role="listitem" tabindex="0" aria-label="2020: Net Positive Water Use">
+          <div class="dot" style="background:#0891b2;" aria-hidden="true"></div>
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1559825481-12a05cc00344?w=600&q=80" alt="Clean river and restored wetlands from Intel's water conservation program" loading="lazy" />
+            <div class="card-overlay" style="background:linear-gradient(135deg,#164e63,#0891b2);" aria-hidden="true"></div>
+            <span class="year-badge">2020</span>
+            <span class="card-icon" aria-hidden="true">💧</span>
+          </div>
+          <div class="card-body-custom">
+            <h3>Net Positive Water Use</h3>
+            <p>Intel restores more water than it consumes — a semiconductor industry first.</p>
+            <div class="card-detail" style="background:#0891b2;">
+              Intel restored 7.7 billion gallons of water through conservation projects and community partnerships, achieving net positive water status years ahead of schedule.
+            </div>
+            <p class="hint" style="color:#0891b2;">Hover to learn more →</p>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="milestone-card" role="listitem" tabindex="0" aria-label="2021: Net Zero 2040 Commitment">
+          <div class="dot" style="background:#059669;" aria-hidden="true"></div>
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1569163139599-0f4517e36f51?w=600&q=80" alt="Planet Earth from space representing Intel's global net zero commitment" loading="lazy" />
+            <div class="card-overlay" style="background:linear-gradient(135deg,#064e3b,#059669);" aria-hidden="true"></div>
+            <span class="year-badge">2021</span>
+            <span class="card-icon" aria-hidden="true">🌍</span>
+          </div>
+          <div class="card-body-custom">
+            <h3>Net Zero 2040 Commitment</h3>
+            <p>Intel pledges net zero GHG emissions across its entire value chain by 2040.</p>
+            <div class="card-detail" style="background:#059669;">
+              Intel committed to net zero Scope 1, 2, and 3 GHG emissions by 2040 — with interim targets of net zero operations by 2030 and 100% renewable electricity globally by 2030.
+            </div>
+            <p class="hint" style="color:#059669;">Hover to learn more →</p>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="milestone-card" role="listitem" tabindex="0" aria-label="2023: 100% Global Renewable Electricity">
+          <div class="dot" style="background:#ea580c;" aria-hidden="true"></div>
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=600&q=80" alt="Wind turbines at sunset powering Intel's global operations" loading="lazy" />
+            <div class="card-overlay" style="background:linear-gradient(135deg,#7c2d12,#ea580c);" aria-hidden="true"></div>
+            <span class="year-badge">2023</span>
+            <span class="card-icon" aria-hidden="true">🌞</span>
+          </div>
+          <div class="card-body-custom">
+            <h3>100% Global Renewable Electricity</h3>
+            <p>All Intel facilities worldwide powered by 100% renewable electricity.</p>
+            <div class="card-detail" style="background:#ea580c;">
+              Intel achieved 100% renewable electricity globally across fabs, campuses, and offices in the Americas, Europe, and Asia-Pacific through PPAs, RECs, and on-site generation.
+            </div>
+            <p class="hint" style="color:#ea580c;">Hover to learn more →</p>
+          </div>
+        </article>
+
+        <!-- Card 7 -->
+        <article class="milestone-card" role="listitem" tabindex="0" aria-label="2030: Net Zero Operations Target">
+          <div class="dot" style="background:#7c3aed;" aria-hidden="true"></div>
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1565108210827-7e4e4680879d?w=600&q=80" alt="Futuristic sustainable chip manufacturing facility" loading="lazy" />
+            <div class="card-overlay" style="background:linear-gradient(135deg,#4c1d95,#7c3aed);" aria-hidden="true"></div>
+            <span class="year-badge">2030</span>
+            <span class="card-icon" aria-hidden="true">🏭</span>
+          </div>
+          <div class="card-body-custom">
+            <h3>Net Zero Operations Target</h3>
+            <p>Scope 1 &amp; 2 emissions reach net zero — manufacturing, buildings, and fleet.</p>
+            <div class="card-detail" style="background:#7c3aed;">
+              By 2030, Intel targets net zero GHG for all direct operations and purchased electricity, driven by process chemistry innovation and fab energy efficiency.
+            </div>
+            <p class="hint" style="color:#7c3aed;">Hover to learn more →</p>
+          </div>
+        </article>
+
+        <!-- Card 8 -->
+        <article class="milestone-card" role="listitem" tabindex="0" aria-label="2040: Full Value Chain Net Zero">
+          <div class="dot" style="background:#0284c7;" aria-hidden="true"></div>
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?w=600&q=80" alt="Green sustainable city of the future representing Intel's 2040 climate goal" loading="lazy" />
+            <div class="card-overlay" style="background:linear-gradient(135deg,#0c4a6e,#0284c7);" aria-hidden="true"></div>
+            <span class="year-badge">2040</span>
+            <span class="card-icon" aria-hidden="true">♻️</span>
+          </div>
+          <div class="card-body-custom">
+            <h3>Full Value Chain Net Zero</h3>
+            <p>Zero net emissions across Intel's entire supply chain and product lifecycle.</p>
+            <div class="card-detail" style="background:#0284c7;">
+              Intel's ultimate goal: net zero Scope 1, 2, and 3 emissions — including supplier, logistics, and product use emissions — aligning with a 1.5°C climate pathway.
+            </div>
+            <p class="hint" style="color:#0284c7;">Hover to learn more →</p>
+          </div>
+        </article>
+
+      </div><!-- /timeline-scroll -->
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     THREE-COLUMN PILLARS  (Bootstrap Grid)
+════════════════════════════════════ -->
+<section class="pillars-section" aria-labelledby="pillars-heading">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 id="pillars-heading">Our Sustainability Pillars</h2>
+      <p class="text-muted" style="max-width:520px;margin:0 auto;">Three core commitments that drive Intel's path toward a more responsible and sustainable future.</p>
+    </div>
+
+    <!-- Bootstrap 3-column responsive grid -->
+    <div class="row g-4">
+
+      <!-- Column 1: Climate -->
+      <div class="col-12 col-md-4">
+        <div class="pillar-card">
+          <div class="pillar-icon" style="background:#e0f2fe;">
+            <i class="bi bi-cloud-sun-fill" style="color:#0071C5;" aria-hidden="true"></i>
+          </div>
+          <h3>Climate &amp; Energy</h3>
+          <p>Intel is committed to achieving net zero greenhouse gas emissions by 2040 while maintaining 100% renewable electricity across all global operations. Our chip engineering advances reduce energy consumption across the entire technology ecosystem.</p>
+          <a href="https://www.intel.com/content/www/us/en/corporate-responsibility/climate-change.html"
+             class="learn-more"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="Learn more about Intel's Climate and Energy initiatives (opens in new tab)">
+            Learn More <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: Water -->
+      <div class="col-12 col-md-4">
+        <div class="pillar-card">
+          <div class="pillar-icon" style="background:#e0f7fa;">
+            <i class="bi bi-droplet-half" style="color:#0891b2;" aria-hidden="true"></i>
+          </div>
+          <h3>Water &amp; Waste</h3>
+          <p>Intel has achieved net positive water use, restoring more water to local watersheds than it consumes. We also work to minimize waste sent to landfill through material reuse, recycling programs, and partnerships with local communities.</p>
+          <a href="https://www.intel.com/content/www/us/en/corporate-responsibility/water.html"
+             class="learn-more"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="Learn more about Intel's Water and Waste programs (opens in new tab)">
+            Learn More <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 3: Supply Chain -->
+      <div class="col-12 col-md-4">
+        <div class="pillar-card">
+          <div class="pillar-icon" style="background:#f0fdf4;">
+            <i class="bi bi-diagram-3-fill" style="color:#059669;" aria-hidden="true"></i>
+          </div>
+          <h3>Responsible Supply Chain</h3>
+          <p>Intel works with thousands of suppliers to uphold high standards for human rights, environmental stewardship, and ethical sourcing. Our RISE strategy extends sustainability requirements throughout the entire supply chain and product lifecycle.</p>
+          <a href="https://www.intel.com/content/www/us/en/corporate-responsibility/supply-chain.html"
+             class="learn-more"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="Learn more about Intel's Responsible Supply Chain (opens in new tab)">
+            Learn More <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /row -->
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     ACCORDION FAQ  (Bootstrap LevelUp)
+════════════════════════════════════ -->
+<section class="faq-section" aria-labelledby="faq-heading">
+  <div class="container" style="max-width:760px;">
+    <div class="text-center mb-5">
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <p class="text-muted">Common questions about Intel's sustainability goals and programs.</p>
+    </div>
+
+    <div class="accordion" id="sustainabilityFAQ">
+
+      <div class="accordion-item border-0 mb-3 rounded-3 overflow-hidden shadow-sm">
+        <h3 class="accordion-header">
+          <button class="accordion-button fw-semibold" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#faq1"
+                  aria-expanded="true" aria-controls="faq1">
+            <i class="bi bi-patch-question-fill me-2" aria-hidden="true"></i>
+            What is Intel's net zero target?
+          </button>
+        </h3>
+        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#sustainabilityFAQ">
+          <div class="accordion-body text-muted">
+            Intel is committed to achieving net zero greenhouse gas emissions across its entire value chain (Scope 1, 2, and 3) by 2040. As an interim goal, Intel aims to achieve net zero in its own operations (Scope 1 and 2) by 2030.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item border-0 mb-3 rounded-3 overflow-hidden shadow-sm">
+        <h3 class="accordion-header">
+          <button class="accordion-button collapsed fw-semibold" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#faq2"
+                  aria-expanded="false" aria-controls="faq2">
+            <i class="bi bi-lightning-fill me-2" aria-hidden="true"></i>
+            How does Intel use renewable energy?
+          </button>
+        </h3>
+        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#sustainabilityFAQ">
+          <div class="accordion-body text-muted">
+            Intel achieved 100% renewable electricity globally in 2023 through a combination of on-site solar and wind installations, long-term Power Purchase Agreements (PPAs), and Renewable Energy Certificates (RECs). Intel is one of the world's largest voluntary purchasers of renewable energy.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item border-0 mb-3 rounded-3 overflow-hidden shadow-sm">
+        <h3 class="accordion-header">
+          <button class="accordion-button collapsed fw-semibold" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#faq3"
+                  aria-expanded="false" aria-controls="faq3">
+            <i class="bi bi-droplet-fill me-2" aria-hidden="true"></i>
+            How did Intel achieve net positive water use?
+          </button>
+        </h3>
+        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#sustainabilityFAQ">
+          <div class="accordion-body text-muted">
+            Intel invested in water conservation projects and community water restoration initiatives, restoring 7.7 billion gallons annually — more than Intel's total global water consumption. Projects include watershed restoration, aquifer recharge, and water recycling at manufacturing sites.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item border-0 mb-3 rounded-3 overflow-hidden shadow-sm">
+        <h3 class="accordion-header">
+          <button class="accordion-button collapsed fw-semibold" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#faq4"
+                  aria-expanded="false" aria-controls="faq4">
+            <i class="bi bi-globe-americas me-2" aria-hidden="true"></i>
+            What is the RISE strategy?
+          </button>
+        </h3>
+        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#sustainabilityFAQ">
+          <div class="accordion-body text-muted">
+            RISE stands for <strong>R</strong>esponsible, <strong>I</strong>nclusive, <strong>S</strong>ustainable, and <strong>E</strong>nabling. Launched in 2016 and refreshed with 2030 goals, RISE is Intel's corporate responsibility framework covering climate action, supply chain ethics, diversity and inclusion, and technology for good.
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /accordion -->
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     NEWSLETTER FORM
+════════════════════════════════════ -->
+<section class="newsletter-section" aria-labelledby="newsletter-heading">
+  <div class="container" style="max-width:640px;">
+    <div class="text-center mb-5">
+      <i class="bi bi-envelope-paper-fill fs-1 mb-3 d-block" aria-hidden="true"></i>
+      <h2 id="newsletter-heading">Stay Informed</h2>
+      <p>Subscribe to Intel's Sustainability Newsletter for the latest updates, reports, and progress on our environmental goals.</p>
+    </div>
+
+    <form id="newsletterForm" novalidate aria-label="Newsletter subscription form">
+      <div class="row g-3">
+
+        <div class="col-12 col-sm-6">
+          <label for="firstName" class="form-label fw-semibold">First Name <span aria-hidden="true" style="color:#f87171;">*</span></label>
+          <input type="text" class="form-control form-control-lg" id="firstName"
+                 name="firstName" placeholder="Jane"
+                 required autocomplete="given-name"
+                 aria-required="true" aria-describedby="firstNameHelp" />
+          <div id="firstNameHelp" class="invalid-feedback">Please enter your first name.</div>
+        </div>
+
+        <div class="col-12 col-sm-6">
+          <label for="lastName" class="form-label fw-semibold">Last Name <span aria-hidden="true" style="color:#f87171;">*</span></label>
+          <input type="text" class="form-control form-control-lg" id="lastName"
+                 name="lastName" placeholder="Smith"
+                 required autocomplete="family-name"
+                 aria-required="true" aria-describedby="lastNameHelp" />
+          <div id="lastNameHelp" class="invalid-feedback">Please enter your last name.</div>
+        </div>
+
+        <div class="col-12">
+          <label for="emailInput" class="form-label fw-semibold">Email Address <span aria-hidden="true" style="color:#f87171;">*</span></label>
+          <input type="email" class="form-control form-control-lg" id="emailInput"
+                 name="email" placeholder="jane.smith@example.com"
+                 required autocomplete="email"
+                 aria-required="true" aria-describedby="emailHelp" />
+          <div id="emailHelp" class="invalid-feedback">Please enter a valid email address.</div>
+        </div>
+
+        <div class="col-12">
+          <label for="topicSelect" class="form-label fw-semibold">Topic of Interest</label>
+          <select class="form-select form-select-lg" id="topicSelect" name="topic" aria-label="Select a sustainability topic">
+            <option value="" selected>All Sustainability Topics</option>
+            <option value="climate">Climate &amp; Energy</option>
+            <option value="water">Water &amp; Waste</option>
+            <option value="supply">Supply Chain</option>
+            <option value="diversity">Diversity &amp; Inclusion</option>
+          </select>
+        </div>
+
+        <div class="col-12">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="consentCheck"
+                   name="consent" required
+                   aria-required="true" aria-describedby="consentHelp" />
+            <label class="form-check-label" for="consentCheck">
+              I agree to receive Intel's Sustainability Newsletter and understand I can unsubscribe at any time.
+            </label>
+            <div id="consentHelp" class="invalid-feedback">You must agree before subscribing.</div>
+          </div>
+        </div>
+
+        <div class="col-12 text-center pt-2">
+          <button type="submit" class="btn btn-intel btn-lg px-5 rounded-pill" aria-label="Subscribe to Intel Sustainability Newsletter">
+            <i class="bi bi-send-fill me-2" aria-hidden="true"></i>Subscribe Now
+          </button>
+        </div>
+
+      </div>
+    </form>
+
+    <!-- Success message (hidden by default) -->
+    <div id="successMsg" class="alert alert-success mt-4 text-center d-none" role="alert" aria-live="polite">
+      <i class="bi bi-check-circle-fill me-2" aria-hidden="true"></i>
+      <strong>You're subscribed!</strong> Thank you for joining Intel's sustainability community.
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="row g-4 mb-4">
+
+      <!-- Brand -->
+      <div class="col-12 col-md-4">
+        <div class="intel-badge d-inline-flex mb-3" style="background:rgba(255,255,255,.08);border-radius:10px;padding:6px 14px;">
+          <span class="intel-badge-logo" style="font-size:12px;">intel</span>
+          <span style="color:rgba(255,255,255,.7);font-size:12px;margin-left:8px;">Sustainability</span>
+        </div>
+        <p style="font-size:.82rem;line-height:1.6;">
+          Intel is committed to creating world-changing technology that enriches the lives of every person on Earth — responsibly and sustainably.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-6 col-md-2 offset-md-1">
+        <h4 style="font-size:.85rem;color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;">Company</h4>
+        <ul class="list-unstyled" style="font-size:.82rem;">
+          <li class="mb-2"><a href="#">About Intel</a></li>
+          <li class="mb-2"><a href="#">Newsroom</a></li>
+          <li class="mb-2"><a href="#">Investor Relations</a></li>
+          <li class="mb-2"><a href="#">Careers</a></li>
+        </ul>
+      </div>
+
+      <!-- Sustainability Links -->
+      <div class="col-6 col-md-2">
+        <h4 style="font-size:.85rem;color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;">Sustainability</h4>
+        <ul class="list-unstyled" style="font-size:.82rem;">
+          <li class="mb-2"><a href="#">RISE Strategy</a></li>
+          <li class="mb-2"><a href="#">Climate Action</a></li>
+          <li class="mb-2"><a href="#">Annual Report</a></li>
+          <li class="mb-2"><a href="#">Supply Chain</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div class="col-12 col-md-3">
+        <h4 style="font-size:.85rem;color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;">Legal</h4>
+        <ul class="list-unstyled" style="font-size:.82rem;">
+          <li class="mb-2"><a href="#">Privacy Policy</a></li>
+          <li class="mb-2"><a href="#">Terms of Use</a></li>
+          <li class="mb-2"><a href="#">Cookie Settings</a></li>
+          <li class="mb-2"><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+    </div>
+    <hr />
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3" style="font-size:.78rem;">
+      <p class="mb-0">© 2024 Intel Corporation. All rights reserved.</p>
+      <p class="mb-0">Sustainability data sourced from Intel's Corporate Responsibility Report.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════
+     Bootstrap JS Bundle
+════════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ════════════════════════════════════
+     LEVEL-UP: Auto-detect language → RTL
+     Switches Bootstrap RTL CSS on/off
+     and flips dir attribute when user
+     translates via Google Translate.
+════════════════════════════════════ -->
+<script>
+  const RTL_LANGUAGES = new Set([
+    'ar','he','fa','ur','yi','ku','ckb','ps','sd','dv','ug'
+  ]);
+
+  const LTR_CSS = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css';
+  const RTL_CSS = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css';
+
+  function applyDir(lang) {
+    const code = (lang || 'en').split('-')[0].toLowerCase();
+    const isRtl = RTL_LANGUAGES.has(code);
+    document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+    document.documentElement.lang = lang || 'en';
+    document.getElementById('bootstrap-css').href = isRtl ? RTL_CSS : LTR_CSS;
+  }
+
+  // Watch for Google Translate switching the <html lang=""> attribute
+  const observer = new MutationObserver(() => {
+    const lang = document.documentElement.lang;
+    applyDir(lang);
+  });
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+  // Also catch the google translate cookie/class approach
+  const bodyObserver = new MutationObserver(() => {
+    const el = document.querySelector('.goog-te-combo');
+    if (el) {
+      el.addEventListener('change', () => applyDir(el.value));
+    }
+  });
+  bodyObserver.observe(document.body, { childList: true, subtree: true });
+</script>
+
+<!-- ════════════════════════════════════
+     Form Validation
+════════════════════════════════════ -->
+<script>
+  const form = document.getElementById('newsletterForm');
+  const successMsg = document.getElementById('successMsg');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.classList.add('was-validated');
+      return;
+    }
+    form.classList.add('d-none');
+    successMsg.classList.remove('d-none');
+    successMsg.focus();
+  });
+</script>
+
+</body>
+</html>
